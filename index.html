@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Klubi PlayZone - lojëra, filma, turne dhe netë filmi për anëtarët e klubit." />
+  <title>PlayZone | Lojërat dhe Filmat e Klubit</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header" id="header">
+    <div class="container nav">
+      <a href="#kreu" class="logo">Play<span>Zone</span></a>
+
+      <nav class="nav__menu" id="navMenu">
+        <a href="#kreu" class="nav__link">Kreu</a>
+        <a href="#katalogu" class="nav__link">Katalogu</a>
+        <a href="#programi" class="nav__link">Programi</a>
+        <a href="#rezervo" class="nav__link">Rezervo</a>
+        <a href="#kontakt" class="nav__link">Kontakt</a>
+      </nav>
+
+      <button class="nav__toggle" id="navToggle" aria-label="Hap menunë">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="kreu">
+    <div class="container hero__content">
+      <p class="hero__tag">🎮 Lojëra • 🎬 Filma • 🏆 Turne</p>
+      <h1 class="hero__title">Mirë se vini në <span class="gradient-text">Klubin PlayZone</span></h1>
+      <p class="hero__text">
+        Vendi ku argëtimi takon miqësinë. Luaj lojërat më të njohura, shiko filmat më të mirë
+        dhe merr pjesë në turnetë javore të klubit.
+      </p>
+      <div class="hero__buttons">
+        <a href="#katalogu" class="btn btn--primary">Shiko Katalogun</a>
+        <a href="#rezervo" class="btn btn--outline">Rezervo Vendin</a>
+      </div>
+
+      <div class="countdown">
+        <p class="countdown__title">⏳ Nata e ardhshme e filmit (e Premte, 19:00) fillon për:</p>
+        <div class="countdown__grid">
+          <div><span id="cdDite">00</span><small>Ditë</small></div>
+          <div><span id="cdOre">00</span><small>Orë</small></div>
+          <div><span id="cdMin">00</span><small>Minuta</small></div>
+          <div><span id="cdSek">00</span><small>Sekonda</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== STATISTIKAT ===== -->
+  <section class="stats">
+    <div class="container stats__grid">
+      <div class="stat reveal"><h3 class="counter" data-target="350">0</h3><p>Anëtarë aktivë</p></div>
+      <div class="stat reveal"><h3 class="counter" data-target="120">0</h3><p>Lojëra në dispozicion</p></div>
+      <div class="stat reveal"><h3 class="counter" data-target="500">0</h3><p>Filma në arkivë</p></div>
+      <div class="stat reveal"><h3 class="counter" data-target="48">0</h3><p>Turne në vit</p></div>
+    </div>
+  </section>
+
+  <!-- ===== KATALOGU ===== -->
+  <section class="section" id="katalogu">
+    <div class="container">
+      <div class="section__header reveal">
+        <h2 class="section__title">Katalogu i Klubit</h2>
+        <p class="section__subtitle">Kërko, filtro dhe ruaj të preferuarat e tua</p>
+      </div>
+
+      <div class="controls reveal">
+        <div class="tabs" id="tabs">
+          <button class="tab active" data-filter="te-gjitha">Të gjitha</button>
+          <button class="tab" data-filter="loje">🎮 Lojëra</button>
+          <button class="tab" data-filter="film">🎬 Filma</button>
+          <button class="tab" data-filter="favorite">❤️ Të preferuarat</button>
+        </div>
+
+        <div class="controls__row">
+          <input type="search" id="kerko" class="input" placeholder="🔍 Kërko sipas titullit..." />
+          <select id="zhanri" class="input">
+            <option value="te-gjitha">Të gjitha zhanret</option>
+          </select>
+          <select id="renditja" class="input">
+            <option value="vleresimi">Rendit: Vlerësimi</option>
+            <option value="viti">Rendit: Më të rejat</option>
+            <option value="titulli">Rendit: A - Z</option>
+          </select>
+        </div>
+      </div>
+
+      <p class="results" id="rezultatet"></p>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <!-- ===== PROGRAMI ===== -->
+  <section class="section section--dark" id="programi">
+    <div class="container">
+      <div class="section__header reveal">
+        <h2 class="section__title">Programi i Javës</h2>
+        <p class="section__subtitle">Aktivitetet e klubit nga e Hëna deri të Dielën</p>
+      </div>
+      <div class="timeline" id="timeline"></div>
+    </div>
+  </section>
+
+  <!-- ===== REZERVIMI ===== -->
+  <section class="section" id="rezervo">
+    <div class="container form-wrapper reveal">
+      <div class="form-info">
+        <h2 class="section__title">Rezervo Vendin Tënd</h2>
+        <p>Vendet janë të kufizuara! Plotëso formularin dhe do të marrësh konfirmimin menjëherë.</p>
+        <ul class="form-info__list">
+          <li>✅ Konsola PS5 & PC Gaming</li>
+          <li>✅ Projektor 4K me zë Dolby</li>
+          <li>✅ Pije dhe ushqime falas për anëtarët</li>
+        </ul>
+      </div>
+
+      <form class="form" id="formRezervimi" novalidate>
+        <div class="form__group">
+          <label for="emri">Emri i plotë</label>
+          <input type="text" id="emri" class="input" placeholder="p.sh. Andi Halimi" />
+          <small class="error"></small>
+        </div>
+        <div class="form__group">
+          <label for="email">Email</label>
+          <input type="email" id="email" class="input" placeholder="emri@gmail.com" />
+          <small class="error"></small>
+        </div>
+        <div class="form__group">
+          <label for="aktiviteti">Zgjidh lojën ose filmin</label>
+          <select id="aktiviteti" class="input"></select>
+          <small class="error"></small>
+        </div>
+        <div class="form__row">
+
+          <div class="form__group">
+            <label for="data">Data e rezervimit</label>
+            <input type="date" id="data" class="input" />
+            <small class="error"></small>
+          </div>
+
+          <div class="form__group">
+            <label for="persona">Numri i personave</label>
+            <input type="number" id="persona" class="input"
+                   min="1" max="10" value="1" />
+            <small class="error"></small>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn--primary">
+          Konfirmo Rezervimin
+        </button>
+
+        <p id="mesazhi" class="success" aria-live="polite"></p>
+
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== KONTAKT ===== -->
+
+  <footer class="footer" id="kontakt">
+    <div class="container">
+      <a href="#kreu" class="logo">Play<span>Zone</span></a>
+
+      <p>Klubi i lojërave dhe filmave</p>
+
+      <p>© 2026 PlayZone. Të gjitha të drejtat e rezervuara.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+
+</body>
+</html>
